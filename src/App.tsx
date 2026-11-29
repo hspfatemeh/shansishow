@@ -183,12 +183,24 @@ export default function App() {
         <div className="wheel-stage">
           <div className="pointer" />
           <div className={`wheel ${spinning ? 'is-spinning' : ''}`} ref={wheelRef} style={{ background: wheelBackground, transform: `rotate(${rotation}deg)` }}>
-            {segments.map((segment, index) => {
-              const mid = segment.start + segment.angle / 2
-              return <div className="wheel-label" key={segment.id} style={{ transform: `translate(-50%, -50%) rotate(${mid}deg) translateY(-${Math.min(112, 35 + wheelSize * 4)}px) rotate(${-mid}deg)` }}>
-                <span>{segment.label.length > 13 ? `${segment.label.slice(0, 12)}…` : segment.label}</span>
+          {segments.map((segment) => {
+            const mid = segment.start + segment.angle / 2
+            return (
+              <div
+                className="wheel-label"
+                key={segment.id}
+                style={{
+                  transform: `translate(-50%, -50%) rotate(${mid}deg) translateY(-${Math.min(112, 35 + wheelSize * 4)}px) rotate(${-mid}deg)`
+                }}
+              >
+                <span>
+                  {segment.label.length > 13
+                    ? `${segment.label.slice(0, 12)}…`
+                    : segment.label}
+                </span>
               </div>
-            })}
+            )
+          })}
             <div className="wheel-center"><span>بچرخون</span><Sparkles size={19} /></div>
           </div>
           <div className="wheel-shadow" />
